@@ -1,2 +1,5 @@
 # pabiz.github.io
-Übersicht meiner Firmwares (FM-1, MIDI Hub, NTS-3)
+
+Übersicht meiner Firmwares für M-VAVE FM-1, MIDI Hub und Korg NTS-3.
+
+Seite: https://pabiz.github.io/
