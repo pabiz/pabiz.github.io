@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pabiz · Firmwares</title>
+<meta name="description" content="Übersicht meiner Firmwares für M-VAVE FM-1, MIDI Hub und Korg NTS-3, mit Installern und Versionen.">
+<style>
+  :root {
+    --bg: #f4f3ef; --card: #ffffff; --ink: #1d1d1b; --muted: #6b6a66; --line: #e2e0da;
+    --accent: #2f7d6d; --accent-ink: #ffffff; --warn: #a65d00; --ok: #2f7d6d; --todo: #8a6d00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #151514; --card: #1f1f1d; --ink: #ecebe6; --muted: #9b9a94; --line: #33322f;
+            --accent: #5fb9a5; --accent-ink: #0f1f1b; --warn: #e0a050; --ok: #5fb9a5; --todo: #d8b54a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 28px 16px 64px; }
+  header h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  header p { margin: 0; color: var(--muted); }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 8px; }
+  nav a { text-decoration: none; color: var(--ink); border: 1px solid var(--line); background: var(--card);
+          padding: 6px 12px; border-radius: 999px; font-size: 14px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted);
+       margin: 36px 0 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px;
+          margin-bottom: 14px; }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+  .card h3 { margin: 0; font-size: 20px; }
+  .ver { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px;
+         color: var(--muted); }
+  .badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; }
+  .ok { color: var(--ok); } .todo { color: var(--todo); } .warn { color: var(--warn); }
+  .card p { margin: 8px 0; }
+  ul { margin: 8px 0; padding-left: 20px; } li { margin: 3px 0; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .btn { display: inline-block; text-decoration: none; padding: 9px 14px; border-radius: 10px;
+         border: 1px solid var(--line); color: var(--ink); font-size: 14px; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  td.v { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; }
+  .note { border-left: 3px solid var(--warn); padding: 10px 14px; background: var(--card); border-radius: 0 10px 10px 0;
+          margin: 10px 0; font-size: 15px; }
+  .links a { color: var(--accent); }
+  footer { margin-top: 40px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Firmwares</h1>
+  <p>Meine eigenen Versionen und Werkzeuge für das Synthpult: M-VAVE FM-1, MIDI Hub und Korg NTS-3.</p>
+</header>
+
+<nav>
+  <a href="#fm1">FM-1</a>
+  <a href="#hub">MIDI Hub</a>
+  <a href="#nts3">NTS-3</a>
+  <a href="#install">Installieren</a>
+  <a href="#tools">Werkzeuge</a>
+</nav>
+
+<h2 id="fm1">M-VAVE FM-1</h2>
+
+<section class="card">
+  <div class="head">
+    <h3>FMini-1</h3>
+    <span class="ver">2.6.8 pabiz v7</span>
+    <span class="badge todo">v7 am Gerät noch nicht getestet</span>
+  </div>
+  <p>Minimoog-Klon von Ruppert auf Felucca-Basis, mit eigenen Erweiterungen.</p>
+  <ul>
+    <li><b>Hold:</b> CC 64 hält auch die Noten der FM-1-Tasten (Tap-Taste am MIDI Hub).</li>
+    <li><b>Längere Noten im SEQ:</b> Taste halten + SELECT rechts verlängert um je einen Schritt.</li>
+    <li><b>Clock-Automatik:</b> ohne Clock eigenes Tempo, fällt die Clock weg, läuft er im letzten Tempo weiter.</li>
+    <li><b>Letzter Preset beim Einschalten</b> statt 00.</li>
+    <li><b>Kompletter Werksreset</b> (GLOBAL → FACTORY RESET) löscht auch Reste anderer Firmwares.</li>
+    <li><b>Anschlagstärke immer an</b> (VELOCITY SENS. ab Werk ON).</li>
+  </ul>
+  <div class="btns">
+    <a class="btn primary" href="https://pabiz.github.io/fmini-1/">Installer öffnen</a>
+    <a class="btn" href="https://github.com/pabiz/fmini-1">Quellcode (Fork)</a>
+    <a class="btn" href="https://ruppert.github.io/fmini-1/">Original</a>
+  </div>
+  <details>
+    <summary>Versionen</summary>
+    <table>
+      <tr><th>Datum</th><th>Version</th><th>Änderung</th></tr>
+      <tr><td>13.12.2026</td><td class="v">pabiz v7</td><td>Anschlagstärke ab Werk an</td></tr>
+      <tr><td>10.12.2026</td><td class="v">pabiz v6</td><td>Werksreset löscht den ganzen Speicher</td></tr>
+      <tr><td>7.12.2026</td><td class="v">pabiz v5</td><td>Letzter Preset auch bei laufender Box</td></tr>
+      <tr><td>7.12.2026</td><td class="v">pabiz v3</td><td>Clock-Automatik</td></tr>
+      <tr><td>7.12.2026</td><td class="v">pabiz v2</td><td>Längere Noten im Sequencer</td></tr>
+      <tr><td>7.12.2026</td><td class="v">hold v1</td><td>Hold über CC 64</td></tr>
+    </table>
+  </details>
+</section>
+
+<section class="card">
+  <div class="head">
+    <h3>ChoralRoot</h3>
+    <span class="ver">0.46-banks2</span>
+    <span class="badge todo">am Gerät noch nicht getestet</span>
+  </div>
+  <p>Akkord-Firmware von Quixotic7 auf Felucca-Basis, mit eigenen Erweiterungen.</p>
+  <ul>
+    <li><b>Hold:</b> CC 64 hält die FM-1-Tasten und schaltet LATCH, Arp, Pattern und Strum laufen weiter.</li>
+    <li><b>PRESETS durch alle Engines:</b> FM6 → FM TONE → VA → CZ-1 → P5 → WHEEL → GRAIN, ohne GLO.</li>
+    <li><b>Bass (ALGORITHM) ebenso</b>, <code>00 off</code> einmal zwischen GRAIN und FM6.</li>
+  </ul>
+  <div class="btns">
+    <a class="btn primary" href="https://pabiz.github.io/ChoralRootFM1/webapp/installer/">Installer öffnen</a>
+    <a class="btn" href="https://pabiz.github.io/ChoralRootFM1/">Projektseite</a>
+    <a class="btn" href="https://github.com/pabiz/ChoralRootFM1">Quellcode (Fork)</a>
+    <a class="btn" href="https://github.com/Quixotic7/ChoralRootFM1/blob/main/docs/MANUAL.md">Handbuch</a>
+  </div>
+  <div class="note">Den eigenen Installer verwenden: Er macht vorher ein Backup und behält Einstellungen, Sounds, Loops und Progressions. Nicht mit M-Flasher flashen.</div>
+  <details>
+    <summary>Versionen</summary>
+    <table>
+      <tr><th>Datum</th><th>Version</th><th>Änderung</th></tr>
+      <tr><td>14.12.2026</td><td class="v">0.46-banks2</td><td>Bass scrollt durch die Engines</td></tr>
+      <tr><td>14.12.2026</td><td class="v">0.46-banks</td><td>Akkord-Presets scrollen durch die Engines</td></tr>
+      <tr><td>6.12.2026</td><td class="v">0.46-hold</td><td>Hold über CC 64 mit LATCH</td></tr>
+    </table>
+  </details>
+</section>
+
+<section class="card">
+  <div class="head">
+    <h3>Blop (OSR-1)</h3>
+    <span class="ver">1.2.4 + MIDI-Sync</span>
+  </div>
+  <p>Blop mit MIDI-Clock-Sync, auch über die TRS-Buchse.</p>
+  <div class="btns">
+    <a class="btn primary" href="https://pabiz.github.io/OSR-1/install/">Installer öffnen</a>
+    <a class="btn" href="https://github.com/pabiz/OSR-1">Quellcode (Fork)</a>
+    <a class="btn" href="https://github.com/OSR-Experiment/OSR-1">Original</a>
+  </div>
+</section>
+
+<h2 id="hub">MIDI Hub (Raspberry Pi Pico)</h2>
+
+<section class="card">
+  <div class="head">
+    <h3>MIDI Hub</h3>
+    <span class="ver">v6.0</span>
+    <span class="badge todo">am Gerät noch nicht getestet</span>
+  </div>
+  <p>Eigene MIDI-Clock- und Verteilerbox: 6 Ausgänge (OUT 1–4 mit Noten-Routing, OUT 5–6 nur Clock), 2 Eingänge, Tap-Tempo, Hold, OLED, Akku. Eigene Platine (rev A).</p>
+  <ul>
+    <li><b>Neu in v6.0:</b> USB-MIDI am Pico („MIDI Hub“) für iPhone, Mac und PC.</li>
+    <li>Menü <b>USB IN</b> (OFF / NOTES / CLOCK / START-Kombinationen) und <b>USB OUT</b> (CLOCK+NOTES / CLOCK ONLY / OFF).</li>
+    <li>Kein Echo zurück über USB; mit USB IN = CLOCK folgt der Hub dem iPhone.</li>
+    <li>Arduino IDE: <i>Werkzeuge → USB Stack → Adafruit TinyUSB</i>.</li>
+  </ul>
+  <details>
+    <summary>Versionen</summary>
+    <table>
+      <tr><th>Datum</th><th>Version</th><th>Änderung</th></tr>
+      <tr><td>20.12.2026</td><td class="v">6.0</td><td>USB-MIDI in beide Richtungen, Menü USB IN / USB OUT</td></tr>
+      <tr><td>Dez. 2026</td><td class="v">5.9</td><td>Umbenannt in MIDI Hub, Basis für die Platine</td></tr>
+      <tr><td>Dez. 2026</td><td class="v">5.8</td><td>Eingänge im Menü frei kombinierbar (NOTES, CLOCK, START)</td></tr>
+    </table>
+  </details>
+</section>
+
+<h2 id="nts3">Korg NTS-3 kaoss pad</h2>
+
+<section class="card">
+  <div class="head">
+    <h3>MaPb FX-Suite</h3>
+    <span class="ver">logue SDK, genericfx</span>
+    <span class="badge todo">PLATE lief am Gerät, Rest am Rechner getestet</span>
+  </div>
+  <table>
+    <tr><th>Unit</th><th>X</th><th>Y</th><th>DEPTH</th></tr>
+    <tr><td><b>PLATE</b> <span class="ver">1.1.0</span></td><td>TIME (rechts = Freeze)</td><td>TONE</td><td>MIX</td></tr>
+    <tr><td><b>ENSEMBLE</b> <span class="ver">1.0.0</span></td><td>RATE</td><td>AMOUNT</td><td>MIX</td></tr>
+    <tr><td><b>TAPE</b> <span class="ver">1.0.0</span></td><td>TIME (tempo-synchron)</td><td>FEEDBACK</td><td>MIX</td></tr>
+    <tr><td><b>HALL</b> <span class="ver">1.1.0</span></td><td>DECAY (100 = Freeze)</td><td>SHIMMER</td><td>MIX</td></tr>
+    <tr><td><b>REPEAT</b> <span class="ver">1.0.0</span></td><td>SLICE</td><td>RATE</td><td>MIX</td></tr>
+    <tr><td><b>DJFILTER</b> <span class="ver">1.0.0</span></td><td>CUTOFF (Mitte offen)</td><td>RESO</td><td>DRIVE</td></tr>
+  </table>
+  <p>Installieren: <code>.nts3unit</code> per Drag &amp; Drop in den KORG KONTROL Editor, dann SEND.</p>
+</section>
+
+<h2 id="install">FM-1 installieren</h2>
+
+<section class="card">
+  <ul>
+    <li><b>Vom Handy (Android):</b> Installer-Seite in Chrome öffnen, FM-1 per USB-C-Datenkabel (OTG) direkt anstecken, ohne Hub.</li>
+    <li><b>Vom Rechner:</b> Installer-Seite in Chrome oder Edge, FM-1 normal eingeschaltet direkt per USB.</li>
+    <li>Vorher am FM-1 kurz <b>SAVE</b> halten. Während der Installation Bildschirm an lassen, nichts abstecken.</li>
+    <li>Die Loader schreiben nicht in den Datenbereich (Einstellungen, Projekte, Presets, Samples bleiben).
+        Daten verschiedener Firmwares können sich aber vermischen: dann den Werksreset der Firmware nutzen.</li>
+  </ul>
+  <div class="note">FM-1 mit M-VAVE-Logo vorne haben einen neueren Flash-Chip (UC25HQ80). Nur Firmwares verwenden, die dafür freigegeben sind.</div>
+</section>
+
+<h2 id="tools">Werkzeuge und Quellen</h2>
+
+<section class="card links">
+  <ul>
+    <li><a href="https://thefirmwarehub.com/">FM-1 Firmware Hub</a>: Katalog fast aller FM-1-Firmwares</li>
+    <li><a href="https://hugelton.github.io/Felucca/">Felucca</a>: Basis von FMini-1 und ChoralRoot</li>
+    <li><a href="https://www.m-vave.com/product?id=fm-1">M-VAVE FM-1</a>: offizielle Firmware V15 und Updater</li>
+    <li><a href="https://github.com/jvitkauskas/m-flasher">M-Flasher</a> und <a href="https://github.com/jvitkauskas/m-bootloader">M-Bootloader</a>: Backup, Restore</li>
+    <li><a href="https://github.com/Quixotic7/MvaveFM1Unbricker">MvaveFM1Unbricker</a>: Rettung, wenn ein FM-1 hängt</li>
+    <li><a href="https://learn.adafruit.com/fm-1-firmware-flasher">Adafruit FM-1 Firmware Flasher</a>: Flashen ohne Rechner</li>
+    <li><a href="https://github.com/korginc/logue-sdk">Korg logue SDK</a>: für die NTS-3-Units</li>
+  </ul>
+</section>
+
+<footer>Stand: 20. Dezember 2026 · github.com/pabiz</footer>
+
+</main>
+</body>
+</html>
