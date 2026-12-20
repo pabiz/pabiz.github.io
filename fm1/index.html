@@ -3,71 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>pabiz · Firmwares</title>
-<meta name="description" content="Übersicht meiner Firmwares für M-VAVE FM-1, MIDI Hub und Korg NTS-3, mit Installern und Versionen.">
-<style>
-  :root {
-    --bg: #f4f3ef; --card: #ffffff; --ink: #1d1d1b; --muted: #6b6a66; --line: #e2e0da;
-    --accent: #2f7d6d; --accent-ink: #ffffff; --warn: #a65d00; --ok: #2f7d6d; --todo: #8a6d00;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #151514; --card: #1f1f1d; --ink: #ecebe6; --muted: #9b9a94; --line: #33322f;
-            --accent: #5fb9a5; --accent-ink: #0f1f1b; --warn: #e0a050; --ok: #5fb9a5; --todo: #d8b54a; }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink);
-         font: 16px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-  main { max-width: 860px; margin: 0 auto; padding: 28px 16px 64px; }
-  header h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -0.01em; }
-  header p { margin: 0; color: var(--muted); }
-  nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 8px; }
-  nav a { text-decoration: none; color: var(--ink); border: 1px solid var(--line); background: var(--card);
-          padding: 6px 12px; border-radius: 999px; font-size: 14px; }
-  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted);
-       margin: 36px 0 12px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px;
-          margin-bottom: 14px; }
-  .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
-  .card h3 { margin: 0; font-size: 20px; }
-  .ver { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px;
-         color: var(--muted); }
-  .badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; }
-  .ok { color: var(--ok); } .todo { color: var(--todo); } .warn { color: var(--warn); }
-  .card p { margin: 8px 0; }
-  ul { margin: 8px 0; padding-left: 20px; } li { margin: 3px 0; }
-  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-  .btn { display: inline-block; text-decoration: none; padding: 9px 14px; border-radius: 10px;
-         border: 1px solid var(--line); color: var(--ink); font-size: 14px; }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
-  details { margin-top: 10px; }
-  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
-  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { color: var(--muted); font-weight: 600; }
-  td.v { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; }
-  .note { border-left: 3px solid var(--warn); padding: 10px 14px; background: var(--card); border-radius: 0 10px 10px 0;
-          margin: 10px 0; font-size: 15px; }
-  .links a { color: var(--accent); }
-  footer { margin-top: 40px; color: var(--muted); font-size: 13px; }
-</style>
+<title>FM-1 Firmwares · pabiz</title>
+<link rel="stylesheet" href="../style.css">
 </head>
 <body>
 <main>
-
+<a class="back" href="../">← Übersicht</a>
 <header>
-  <h1>Firmwares</h1>
-  <p>Meine eigenen Versionen und Werkzeuge für das Synthpult: M-VAVE FM-1, MIDI Hub und Korg NTS-3.</p>
+  <h1>M-VAVE FM-1</h1>
+  <p>Meine eigenen Firmware-Versionen, Installer und Werkzeuge.</p>
 </header>
-
 <nav>
-  <a href="#fm1">FM-1</a>
-  <a href="#hub">MIDI Hub</a>
-  <a href="#nts3">NTS-3</a>
+  <a href="#fm1">Firmwares</a>
   <a href="#install">Installieren</a>
   <a href="#tools">Werkzeuge</a>
 </nav>
-
-<h2 id="fm1">M-VAVE FM-1</h2>
+<h2 id="fm1">Firmwares</h2>
 
 <section class="card">
   <div class="head">
@@ -146,53 +97,7 @@
   </div>
 </section>
 
-<h2 id="hub">MIDI Hub (Raspberry Pi Pico)</h2>
-
-<section class="card">
-  <div class="head">
-    <h3>MIDI Hub</h3>
-    <span class="ver">v6.0</span>
-    <span class="badge todo">am Gerät noch nicht getestet</span>
-  </div>
-  <p>Eigene MIDI-Clock- und Verteilerbox: 6 Ausgänge (OUT 1–4 mit Noten-Routing, OUT 5–6 nur Clock), 2 Eingänge, Tap-Tempo, Hold, OLED, Akku. Eigene Platine (rev A).</p>
-  <ul>
-    <li><b>Neu in v6.0:</b> USB-MIDI am Pico („MIDI Hub“) für iPhone, Mac und PC.</li>
-    <li>Menü <b>USB IN</b> (OFF / NOTES / CLOCK / START-Kombinationen) und <b>USB OUT</b> (CLOCK+NOTES / CLOCK ONLY / OFF).</li>
-    <li>Kein Echo zurück über USB; mit USB IN = CLOCK folgt der Hub dem iPhone.</li>
-    <li>Arduino IDE: <i>Werkzeuge → USB Stack → Adafruit TinyUSB</i>.</li>
-  </ul>
-  <details>
-    <summary>Versionen</summary>
-    <table>
-      <tr><th>Datum</th><th>Version</th><th>Änderung</th></tr>
-      <tr><td>20.12.2026</td><td class="v">6.0</td><td>USB-MIDI in beide Richtungen, Menü USB IN / USB OUT</td></tr>
-      <tr><td>Dez. 2026</td><td class="v">5.9</td><td>Umbenannt in MIDI Hub, Basis für die Platine</td></tr>
-      <tr><td>Dez. 2026</td><td class="v">5.8</td><td>Eingänge im Menü frei kombinierbar (NOTES, CLOCK, START)</td></tr>
-    </table>
-  </details>
-</section>
-
-<h2 id="nts3">Korg NTS-3 kaoss pad</h2>
-
-<section class="card">
-  <div class="head">
-    <h3>MaPb FX-Suite</h3>
-    <span class="ver">logue SDK, genericfx</span>
-    <span class="badge todo">PLATE lief am Gerät, Rest am Rechner getestet</span>
-  </div>
-  <table>
-    <tr><th>Unit</th><th>X</th><th>Y</th><th>DEPTH</th></tr>
-    <tr><td><b>PLATE</b> <span class="ver">1.1.0</span></td><td>TIME (rechts = Freeze)</td><td>TONE</td><td>MIX</td></tr>
-    <tr><td><b>ENSEMBLE</b> <span class="ver">1.0.0</span></td><td>RATE</td><td>AMOUNT</td><td>MIX</td></tr>
-    <tr><td><b>TAPE</b> <span class="ver">1.0.0</span></td><td>TIME (tempo-synchron)</td><td>FEEDBACK</td><td>MIX</td></tr>
-    <tr><td><b>HALL</b> <span class="ver">1.1.0</span></td><td>DECAY (100 = Freeze)</td><td>SHIMMER</td><td>MIX</td></tr>
-    <tr><td><b>REPEAT</b> <span class="ver">1.0.0</span></td><td>SLICE</td><td>RATE</td><td>MIX</td></tr>
-    <tr><td><b>DJFILTER</b> <span class="ver">1.0.0</span></td><td>CUTOFF (Mitte offen)</td><td>RESO</td><td>DRIVE</td></tr>
-  </table>
-  <p>Installieren: <code>.nts3unit</code> per Drag &amp; Drop in den KORG KONTROL Editor, dann SEND.</p>
-</section>
-
-<h2 id="install">FM-1 installieren</h2>
+<h2 id="install">Installieren</h2>
 
 <section class="card">
   <ul>
@@ -219,8 +124,8 @@
   </ul>
 </section>
 
-<footer>Stand: 20. Dezember 2026 · github.com/pabiz</footer>
 
+<footer>Stand: 20. Dezember 2026 · github.com/pabiz</footer>
 </main>
 </body>
 </html>

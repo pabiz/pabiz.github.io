@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIDI Hub · pabiz</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<a class="back" href="../">← Übersicht</a>
+<header>
+  <h1>MIDI Hub</h1>
+  <p>Eigene MIDI-Clock- und Verteilerbox auf Basis des Raspberry Pi Pico.</p>
+</header>
+
+
+<section class="card">
+  <div class="head">
+    <h3>MIDI Hub</h3>
+    <span class="ver">v6.0</span>
+    <span class="badge todo">am Gerät noch nicht getestet</span>
+  </div>
+  <p>Eigene MIDI-Clock- und Verteilerbox: 6 Ausgänge (OUT 1–4 mit Noten-Routing, OUT 5–6 nur Clock), 2 Eingänge, Tap-Tempo, Hold, OLED, Akku. Eigene Platine (rev A).</p>
+  <ul>
+    <li><b>Neu in v6.0:</b> USB-MIDI am Pico („MIDI Hub“) für iPhone, Mac und PC.</li>
+    <li>Menü <b>USB IN</b> (OFF / NOTES / CLOCK / START-Kombinationen) und <b>USB OUT</b> (CLOCK+NOTES / CLOCK ONLY / OFF).</li>
+    <li>Kein Echo zurück über USB; mit USB IN = CLOCK folgt der Hub dem iPhone.</li>
+    <li>Arduino IDE: <i>Werkzeuge → USB Stack → Adafruit TinyUSB</i>.</li>
+  </ul>
+  <details>
+    <summary>Versionen</summary>
+    <table>
+      <tr><th>Datum</th><th>Version</th><th>Änderung</th></tr>
+      <tr><td>20.12.2026</td><td class="v">6.0</td><td>USB-MIDI in beide Richtungen, Menü USB IN / USB OUT</td></tr>
+      <tr><td>Dez. 2026</td><td class="v">5.9</td><td>Umbenannt in MIDI Hub, Basis für die Platine</td></tr>
+      <tr><td>Dez. 2026</td><td class="v">5.8</td><td>Eingänge im Menü frei kombinierbar (NOTES, CLOCK, START)</td></tr>
+    </table>
+  </details>
+</section>
+
+
+<footer>Stand: 20. Dezember 2026 · github.com/pabiz</footer>
+</main>
+</body>
+</html>
